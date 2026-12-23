@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>日本五日遊：五個地方比較</title><meta name="claude:search" content="全家日本五日自由行規劃，比較福岡、橫濱、大阪神戶、仙台、名古屋五個城市。可切換城市看每天行程、交通方式與時間、費用、住宿、餐廳和離線地圖。像一本互動式旅遊手冊。">
+<title>日本五日遊</title><meta name="claude:search" content="全家日本五日自由行規劃，比較福岡、橫濱、大阪神戶、仙台、名古屋五個城市。可切換城市看每天行程、交通方式與時間、費用、住宿、餐廳和離線地圖。像一本互動式旅遊手冊。">
 <meta name="description" content="一家七口 2027 年 4 月日本五日自由行：五個城市的每日行程、交通選擇、離線地圖、住宿與準備清單。">
 <meta name="theme-color" content="#EEF1F5">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -329,6 +329,20 @@ body{padding-bottom:0}
 }
 @media(max-width:380px){.stp .tt b{font-size:var(--text-2xl)}.days button{font-size:var(--text-xl)}}
 @media print{#tabs,#top,.mp,.act,.hrt{display:none}}
+.nx{background:var(--color-ink);color:var(--color-paper-3);border:var(--rule-bar) solid var(--color-ink);padding:var(--space-md);display:grid;gap:var(--space-md);min-width:0}
+.nx .nh{display:grid;gap:var(--space-xs)}
+.nx h3{font-size:var(--text-2xl);font-weight:800;color:var(--color-paper)}
+.nx .cd{font-size:var(--text-lg);color:var(--color-paper)}.nx .cd b{color:var(--color-accent-2);font-size:var(--text-3xl);font-weight:800;padding:0 .15em}
+.nx .kv dt{color:var(--color-rule)}.nx .kv dd{color:var(--color-paper)}
+.nx .nact{display:flex;flex-wrap:wrap;gap:var(--space-sm) var(--space-md);align-items:center}
+.nx a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.nx .lk2,.nx .lk2:hover{color:var(--color-paper)}
+.lk2{background:none;border:0;padding:var(--space-2xs) 0;color:var(--color-ink);text-decoration:underline;text-underline-offset:.2em;font:inherit;min-height:44px;display:inline-flex;align-items:center;cursor:pointer}
+.lk2:hover{color:var(--color-accent)}
+.wish{list-style:none;padding:0;display:grid;gap:var(--space-xs);grid-template-columns:repeat(auto-fill,minmax(min(100%,15rem),1fr))}
+.wish button{display:grid;gap:var(--space-3xs);width:100%;text-align:left;border:var(--rule-bar) solid var(--color-ink);background:var(--color-paper);color:var(--color-ink);padding:var(--space-sm) var(--space-md);min-height:44px;font:inherit;cursor:pointer}
+.wish button:hover{background:var(--color-paper-2)}
+.wish b{font-size:var(--text-lg);font-weight:800}.wish button span{font-weight:800;border:0;padding:0;background:none;display:block}.wish small{color:var(--color-muted);font-size:var(--text-sm)}
 </style>
 </head>
 <body>
@@ -406,8 +420,8 @@ const $ = (s) => document.querySelector(s),
   app = $("#app"),
   COL = Object.fromEntries([1, 2, 3, 4, 5].map((i) => [i, getComputedStyle(document.documentElement).getPropertyValue("--day-" + i).trim()]));
 const PG = ["行程", "地圖", "吃買", "住", "準備"],
-  CT = ["比較", ...Object.keys(DATA), "清單"];
-const S = { c: "比較", p: "行程", m: "free", d: 1 };
+  CT = ["首頁", ...Object.keys(DATA).sort((a, b) => (DATA[b].trip === "go") - (DATA[a].trip === "go")), "比較", "清單"];
+const S = { c: "首頁", p: "行程", m: "free", d: 1 };
 const gm = (q) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
 const lk = (u, t) => (u ? `<a href="${u}" target="_blank" rel="noopener">${t}</a>` : "");
 const ml = (q) => lk(gm(q), "地圖");
@@ -582,7 +596,8 @@ const week = (c) => {
       "",
     )}${j ? `<div class="wkr"><h3>${md(dt(WK, 0))}～${md(dt(WK, 4))}：${j.v}</h3><p>白天約 ${j.t[0]} 度，清晨約 ${j.t[1]} 度。${wear(j.t[0])}。</p>${j.g.length ? `<p class="yes">好處：${j.g.join("；")}</p>` : ""}${j.x.length ? `<p class="no">要注意：${j.x.join("；")}</p>` : ""}</div>` : ""}<p class="sm">氣溫是氣象廳 30 年平均，櫻花是平均開花日，2027 年的預測還沒出來。</p></section>`;
 };
-const dayDate = (d) => (WK === null ? "" : md(dt(WK, d - 1)));
+const wkOf = () => (DATA[S.c] && DATA[S.c].trip === "go" ? 6 : WK);
+const dayDate = (d) => (wkOf() === null ? "" : md(dt(wkOf(), d - 1)));
 const jpNow = () => {
   const n = new Date(Date.now() + 9 * 36e5);
   return {
@@ -592,9 +607,9 @@ const jpNow = () => {
   };
 };
 function nowOf(x) {
-  if (WK === null) return null;
+  if (wkOf() === null) return null;
   const j = jpNow(),
-    t = dt(WK, x.d - 1);
+    t = dt(wkOf(), x.d - 1);
   if (j.y !== 2027 || j.k !== num(t)) return null;
   return x.rows.find((r) => r.t && m2(r.t) >= j.m) || null;
 }
@@ -858,8 +873,8 @@ function prep(c) {
     dn = all.filter((x) => TK[x]).length,
     an = S.c === "橫濱" || S.c === "大阪神戶",
     ad = (c.D.free.find((x) => x.rows.some((r) => r.at && /麵包超人博物館/.test(r.n))) || { d: 4 }).d;
-  return `${week(S.c)}
- ${WK !== null && an ? `<section class="sec"><h2>什麼時候搶票</h2><p>麵包超人排在第 ${ad} 天（${md(dt(WK, ad - 1))}），票在 <b>${md(dt(WK, ad - 1 - 28))} 日本時間早上 10:00</b> 開賣，也就是台灣早上 9:00。</p></section>` : ""}
+  return `${c.trip === "go" ? "" : week(S.c)}
+ ${wkOf() !== null && an ? `<section class="sec"><h2>什麼時候搶票</h2><p>麵包超人排在第 ${ad} 天（${md(dt(wkOf(), ad - 1))}），票在 <b>${md(dt(wkOf(), ad - 1 - 28))} 日本時間早上 10:00</b> 開賣，也就是台灣早上 9:00。</p></section>` : ""}
  <section class="sec"><h2>兩個小孩要不要買票</h2><dl class="kv"><dt>電車、地鐵</dt><dd>兩個都免費。未滿 6 歲，一個大人可以免費帶兩個。坐對號座時抱著就不用錢，要自己有位子才買兒童票。</dd><dt>飛機</dt><dd>滿 2 歲就要買兒童票、自己坐一個位子。出發那天還沒滿 2 歲，才是嬰兒票。</dd><dt>麵包超人</dt><dd>${c.kid_tickets[0]}</dd><dt>其他</dt><dd>${c.kid_tickets[1]}</dd><dt>計程車</dt><dd>可以不坐安全座椅。7 個人還是叫兩台，一台至少兩個大人顧小孩。</dd><dt>包車</dt><dd>未滿 6 歲要安全座椅。訂車時說「兩歲和三歲半，各一張」。</dd></dl>${lk("https://www.jreast.co.jp/kippu/06.html", "電車票規定")}</section>
  <section class="sec"><h2>兩位長輩</h2><ul class="plain"><li>${c.senior}。</li><li>每天的步數寫在那天的標題下面，超過 8,000 步那天，中間多坐一次計程車。</li><li>車站找「エレベーター」（電梯），推車和長輩一起走。</li><li>平常吃的藥帶著藥單，生病時給醫生看。</li></ul></section>
  <section class="sec"><h2>出發前清單 <span class="mut">${dn}／${all.length}</span></h2>${Object.entries(
@@ -903,17 +918,26 @@ function bag() {
       : `<p>還沒有收藏。在行程裡看到喜歡的店，按「收藏」就會出現在這裡。</p>`
   }`;
 }
-const ST = [
-  ["go", "即將出發", "機票訂好了，照這份行程走。"],
-  ["wish", "口袋名單", "還沒訂，想去時拿來比較。"],
-  ["done", "旅行回憶", "玩回來的城市放這裡。"],
-];
-const grp = (g) => {
-  const L = CMP.filter((x) => (DATA[x[0]].trip || "wish") === g[0]);
-  return `<section class="sec"><h2>${g[1]}</h2><p class="mut">${g[2]}</p>${L.length ? `<div class="tw"><table class="cmp five"><thead><tr><th scope="col">地方</th><th scope="col">每人約</th><th scope="col">遠不遠</th></tr></thead><tbody>${L.map((x) => `<tr><th scope="row"><button type="button" data-c="${x[0]}">${x[0]}<small>看行程 ›</small></button></th><td class="pp">${DATA[x[0]].m[0][2].replace("每人約 ", "")} 元</td><td><b>最遠</b><span>${x[1]}</span><b>麵包超人</b><span>${x[2]}</span></td></tr>`).join("")}</tbody></table></div>` : `<p class="sm">還沒有。</p>`}</section>`;
+const row = (x) => `<tr><th scope="row"><button type="button" data-c="${x[0]}">${x[0]}<small>看行程 ›</small></button></th><td class="pp">${DATA[x[0]].m[0][2].replace("每人約 ", "")} 元</td><td><b>最遠</b><span>${x[1]}</span><b>麵包超人</b><span>${x[2]}</span></td></tr>`;
+const T0 = new Date(2027, 3, 14);
+const left = () => {
+  const n = Math.ceil((T0 - new Date(new Date().toDateString())) / 864e5);
+  return n > 0 ? `還有 <b>${n}</b> 天出發` : n > -5 ? "正在旅行中" : "已經玩回來了";
 };
-const home = () =>
-  `<header class="hero"><h1>日本五日遊</h1><p>2 位長輩（約 65 歲）、3 位大人、2 個小孩（兩歲、三歲半），2027/4/14（三）～4/18（日）出發。要逛市場、吃小吃和生魚片、買明太子；小孩要麵包超人、瑪利歐、扭蛋和生日城。</p></header>${ST.map((g) => grp(g)).join("")}<section class="sec"><p class="sm">每人是新台幣估計價，含機票、四晚住宿、吃飯和交通，不含購物。房價是 12/22 查的 4/14～4/18 價。包車一天另加 1,500～2,300 元（每人）。</p></section>${week("福岡").replace("哪一週出發", "哪一週出發（以福岡來看）")}<section class="sec"><h2>自由行或跟團</h2><ul class="plain"><li><b>自由行</b>：每天 9 點出門、7 點前回飯店，四晚住同一間。要有人負責訂房和帶路。</li><li><b>跟團</b>：有領隊，不用自己安排。出門早、景點多，常常換飯店，多半滿 16 人才出團。還沒訂的城市，「行程」最上面可以切到跟團；橫濱已經訂了自由行。</li></ul></section>`;
+const nextv = (k) => {
+  const c = DATA[k],
+    g = (p) => `#${k}/free/${p}/1`,
+    all = Object.values(COMMON.checklist).flat(),
+    dn = all.filter((x) => TK[x]).length;
+  return `<section class="sec next"><h2>即將出發</h2><div class="nx"><div class="nh"><h3>${k}</h3><p class="cd">${left()}</p><p>2027/4/14（三）～4/18（日），五天四夜，每人約 ${c.m[0][2].replace("每人約 ", "")} 元</p></div><dl class="kv"><dt>飛機</dt><dd>${c.fly.map((q) => `${q[0]}程 ${q[1].replace("華航 ", "")}　${q[2]}`).join("<br>")}</dd><dt>住</dt><dd>${c.lodge[0].name}</dd><dt>出發前清單</dt><dd>做完 ${dn}／${all.length} 項</dd></dl><p class="nact"><a class="btn" href="${g("行程")}">看每天行程</a><a class="lk2" href="${g("住")}">飛機和住宿</a><a class="lk2" href="${g("準備")}">出發前要準備的</a></p></div></section>`;
+};
+const home = () => {
+  const by = (t) => CMP.filter((x) => (DATA[x[0]].trip || "wish") === t);
+  const done = by("done");
+  return `<header class="hero"><h1>我們的日本旅行</h1><p>2 位長輩、3 位大人、2 個小孩（兩歲、三歲半）。</p></header>${by("go").map((x) => nextv(x[0])).join("")}<section class="sec"><h2>口袋名單</h2><p class="mut">還沒訂，下次想去可以參考。點城市看完整五天行程。</p><ul class="wish">${by("wish").map((x) => `<li><button type="button" data-c="${x[0]}"><b>${x[0]}</b><span>每人約 ${DATA[x[0]].m[0][2].replace("每人約 ", "")} 元</span><small>最遠：${x[1]}</small></button></li>`).join("")}</ul><p><button type="button" class="lk2" data-c="比較">五個地方一起比較、哪一週出發比較好</button></p></section><section class="sec"><h2>旅行回憶</h2>${done.length ? `<ul class="wish">${done.map((x) => `<li><button type="button" data-c="${x[0]}"><b>${x[0]}</b></button></li>`).join("")}</ul>` : `<p class="mut">還沒有。玩回來的城市會放在這裡。</p>`}</section>`;
+};
+const cmpv = () =>
+  `<header class="hero"><h1>五個地方比較</h1><p>2 位長輩（約 65 歲）、3 位大人、2 個小孩（兩歲、三歲半），2027/4/14（三）～4/18（日）出發。要逛市場、吃小吃和生魚片、買明太子；小孩要麵包超人、瑪利歐、扭蛋和生日城。</p></header><section class="sec"><div class="tw"><table class="cmp five"><thead><tr><th scope="col">地方</th><th scope="col">每人約</th><th scope="col">遠不遠</th></tr></thead><tbody>${CMP.map(row).join("")}</tbody></table></div><p class="sm">每人是新台幣估計價，含機票、四晚住宿、吃飯和交通，不含購物。房價是 12/22 查的 4/14～4/18 價。包車一天另加 1,500～2,300 元（每人）。</p></section>${week("福岡").replace("哪一週出發", "哪一週出發（以福岡來看）")}<section class="sec"><h2>自由行或跟團</h2><ul class="plain"><li><b>自由行</b>：每天 9 點出門、7 點前回飯店，四晚住同一間。要有人負責訂房和帶路。</li><li><b>跟團</b>：有領隊，不用自己安排。出門早、景點多，常常換飯店，多半滿 16 人才出團。還沒訂的城市，「行程」最上面可以切到跟團；橫濱已經訂了自由行。</li></ul></section>`;
 const CITY0 = {};
 let gl = null,
   MS = mem.g("map", "off"),
@@ -1662,7 +1686,7 @@ function bars() {
 }
 async function show() {
   const h = decodeURIComponent(location.hash.slice(1)).split("/");
-  S.c = DATA[h[0]] || h[0] === "清單" ? h[0] : "比較";
+  S.c = DATA[h[0]] || h[0] === "清單" || h[0] === "比較" ? h[0] : "首頁";
   const c = DATA[S.c];
   S.m = c && c.m.some((x) => x[0] === h[1]) ? h[1] : "free";
   S.p = h[2] === "費用" ? "準備" : PG.includes(h[2]) ? h[2] : "行程";
@@ -1676,7 +1700,7 @@ async function show() {
     pop = null;
   }
   if (!c) {
-    app.innerHTML = `<div class="narrow">${S.c === "清單" ? bag() : home()}</div>`;
+    app.innerHTML = `<div class="narrow">${S.c === "清單" ? bag() : S.c === "比較" ? cmpv() : home()}</div>`;
     return;
   }
   app.innerHTML =
@@ -1727,7 +1751,7 @@ function redo(d, q) {
 }
 const enc = (o) => {
   const n = { ...S, ...o };
-  return n.c === "比較" ? "" : n.c === "清單" ? "清單" : [n.c, n.m, n.p, n.d || 0].join("/");
+  return n.c === "首頁" ? "" : n.c === "清單" || n.c === "比較" ? n.c : [n.c, n.m, n.p, n.d || 0].join("/");
 };
 const nav = (o, top) => {
   const h = enc(o);
