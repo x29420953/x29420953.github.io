@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>我的旅程｜日本五日遊旅程本</title><meta name="claude:search" content="日本旅程本：橫濱、福岡、大阪神戶、名古屋、仙台五趟五日遊，每天行程、走完打勾、離線地圖、吃買收藏、記帳、旅行日記和出發前清單。">
-<meta name="description" content="日本旅程本：五趟五日遊的行程、離線地圖、吃買、記帳、旅行日記與出發前清單。">
+<title>我的旅程</title><meta name="claude:search" content="我的旅程：橫濱、福岡、大阪神戶、名古屋、仙台五趟五日遊，每天行程、走完打勾、離線地圖、吃買收藏、記帳、旅行日記和出發前清單。">
+<meta name="description" content="我的旅程：五趟五日遊的行程、離線地圖、吃買、記帳、旅行日記與出發前清單。">
 <meta name="theme-color" content="#EEF1F5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -525,13 +525,56 @@ html .d5 a,html .flt button,html .seg button{border-radius:10px}
 html .btn{border-radius:10px}
 @media print{html:root{--color-paper:#fff;--color-paper-3:#fff;--color-ink:#111;--color-muted:#555}}
 .pp{display:grid}
+@media(min-width:960px){td.pp{display:table-cell}}
 .pp li{display:flex;justify-content:space-between;align-items:center;padding:var(--space-2xs) 0;border-top:var(--rule-hair) solid var(--color-rule)}
 .pp li:first-child{border-top:0}
 .stp2{display:flex;align-items:center;gap:var(--space-xs)}
 .stp2 button{width:var(--tap);height:var(--tap);border:0;border-radius:10px;background:var(--color-paper);font-size:var(--text-xl);font-weight:800;color:var(--color-ink)}
 .stp2 button:hover{background:var(--color-paper-2)}
-.stp2 button:disabled{opacity:.35;cursor:default}
+.stp2 button:disabled{background:none;color:var(--color-muted);box-shadow:inset 0 0 0 1px var(--color-rule);cursor:default}
 .stp2 b{min-width:2ch;text-align:center;font-size:var(--text-xl);font-family:var(--font-code)}
+:root{--nt:12px;--nts:8px}
+.card,.sign,.stp,.cards>li,.list>li,.wt,.fl li,.wkr,details.ex,.bd,.legend button,.d5 a,.fly li,.wish button,.nb2 button,.now,.tips,.nx,.days button,.tw,#cost>section,.pk2{--n:var(--nt);border-radius:0;-webkit-mask:radial-gradient(circle var(--n) at 0 0,transparent 98%,var(--color-ink)) 0 0/51% 51% no-repeat,radial-gradient(circle var(--n) at 100% 0,transparent 98%,var(--color-ink)) 100% 0/51% 51% no-repeat,radial-gradient(circle var(--n) at 0 100%,transparent 98%,var(--color-ink)) 0 100%/51% 51% no-repeat,radial-gradient(circle var(--n) at 100% 100%,transparent 98%,var(--color-ink)) 100% 100%/51% 51% no-repeat;mask:radial-gradient(circle var(--n) at 0 0,transparent 98%,var(--color-ink)) 0 0/51% 51% no-repeat,radial-gradient(circle var(--n) at 100% 0,transparent 98%,var(--color-ink)) 100% 0/51% 51% no-repeat,radial-gradient(circle var(--n) at 0 100%,transparent 98%,var(--color-ink)) 0 100%/51% 51% no-repeat,radial-gradient(circle var(--n) at 100% 100%,transparent 98%,var(--color-ink)) 100% 100%/51% 51% no-repeat}
+.days button,.legend button,.d5 a,.wt,.wish button,.nb2 button,.fl li{--n:var(--nts)}
+.card,.sign,.stp,.cards>li,.list>li,.wt,.fl li,.wkr,details.ex,.bd,.legend button,.fly li,.wish button,.nb2 button,.days button,#cost>section,.pk2{box-shadow:inset 0 0 0 1px var(--color-rule)}
+.d5 a{background:var(--color-paper);box-shadow:inset 0 0 0 1px var(--color-rule)}
+.cards>li.first,.fly li.p,.fl .p{box-shadow:inset 0 6px 0 var(--color-accent),inset 0 0 0 1px var(--color-rule)}
+.d5 a:hover{box-shadow:inset 0 0 0 2px var(--dc)}.d5 a[aria-current=date]{box-shadow:inset 0 0 0 3px var(--dc)}
+.g2 .lnk:hover{box-shadow:inset 0 0 0 2px var(--color-accent)}
+.stp.ok{box-shadow:inset 0 0 0 1px var(--color-rule)}
+.days button[aria-pressed=true],.nb2 button:last-child{box-shadow:none}
+.card:focus-visible,.d5 a:focus-visible,.legend button:focus-visible,.wish button:focus-visible,.nb2 button:focus-visible,.days button:focus-visible,.g2 .lnk:focus-visible{outline:0;box-shadow:inset 0 0 0 3px var(--color-focus)}
+.stp .tt b,.nums b,.days button,.tot,.d5 i,.exl b,.bs time,.kd time b,.ft b,.cb b,.five td.pp,.so li span,.legend i,.stp .num,.now small,.zz b,.fl b{font-family:var(--font-code);letter-spacing:0}
+.stp .tt b{font-weight:800}
+.intro,.hero{background:var(--color-paper-3);border-radius:14px;border-top:10px solid var(--color-accent);box-shadow:var(--shadow-card);padding:var(--space-md);margin:var(--space-xs) 0 var(--space-md)}
+.intro>h1,.intro>h2,.hero>h1{padding-bottom:var(--space-xs);border-bottom:2px dashed var(--color-rule)}
+.intro .iata{color:var(--color-accent)}.intro .iata b{font-size:var(--text-xl)}.intro .iata i{max-width:72px}
+.intro .mode{margin-top:var(--space-xs)}
+.hero>p:first-child{margin-top:calc(var(--space-xs) * -1)}
+.sign .nums{border-top:2px dashed var(--color-rule);padding-top:var(--space-md)}
+.sign .hd{border-top:6px solid var(--dc,var(--color-accent))}
+.now .act{border-top:2px dashed color-mix(in oklch,var(--on) 55%,transparent);padding-top:var(--space-sm)}
+.now.done .act{border-top-color:color-mix(in oklch,var(--on) 40%,transparent)}
+.tips h3{padding-bottom:var(--space-xs);border-bottom:2px dashed color-mix(in oklch,var(--color-ink) 25%,transparent)}
+.card>h2:first-child{padding-bottom:var(--space-xs);border-bottom:2px dashed var(--color-rule)}
+.now2>h2:first-child{border-bottom-color:color-mix(in oklch,var(--on) 45%,transparent)}
+.bd h2{padding-bottom:var(--space-sm);border-bottom:2px dashed var(--color-rule)}
+.bd h2 i,.d5 i{border-radius:8px;font-family:var(--font-code)}
+.bc{background:var(--color-paper-3);color:var(--color-ink);border-radius:14px;border-top:10px solid var(--color-accent);box-shadow:var(--shadow-card)}
+.bc h1{color:var(--color-ink);padding-bottom:var(--space-xs);border-bottom:2px dashed var(--color-rule)}.bc .iata{color:var(--color-accent)}
+.legend button.on{box-shadow:inset 0 0 0 2px var(--color-ink)}
+.legend i{border-radius:8px}
+.tw{padding:var(--space-xs) var(--space-lg) var(--space-sm)}
+.nums div,.eat,details.near,details.near>summary,.warn,.so li,.jp,.jrl img,.book img,.kd time,.chips button,.ta,.fld input,.fld select,.rt input,.tg{border-radius:8px}
+.chips button,.ops button,.money button,.mode button,.filt button,.tag button,.hrt,.dd button,.shr button,button.big,.act button,.in,.sv,.aa,.wk button,.seg,.msg,.tg2,.wish span,.bdg span,.fh span,.fh em,.sb{border-radius:10px}
+.seg button{border-radius:8px}
+.mwrap{border-radius:0;box-shadow:inset 0 0 0 1px var(--color-rule)}
+.pb,.pb i{border-radius:2px}
+#cost>section,.pk2{background:var(--color-paper-3);padding:var(--space-md)}
+#cost>section>h2,.pk2>h2{padding-bottom:var(--space-xs);border-bottom:2px dashed var(--color-rule)}
+.fly .fh{padding-bottom:var(--space-xs);border-bottom:2px dashed var(--color-rule)}
+.card>h2:first-child,#cost>section>h2,.pk2>h2,.intro>h1,.intro>h2,.hero>h1,.bd h2,.bc h1,.tips h3{max-width:none}
+.narrow>.intro,.narrow>.hero{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -784,7 +827,7 @@ function judge(c, w) {
 }
 const week = (c) => {
   const j = WK === null ? null : judge(c, WK);
-  return `<section class="sec"><h2>哪一週出發</h2><p class="mut">週三去、週日回，預設是 4/14～4/18。點一週看天氣、人多不多，行程會換成那幾天的日期。</p>${[
+  return `<section class="sec pk2"><h2>哪一週出發</h2><p class="mut">週三去、週日回，預設是 4/14～4/18。點一週看天氣、人多不多，行程會換成那幾天的日期。</p>${[
     3, 4, 5,
   ]
     .map(
@@ -1159,7 +1202,7 @@ function cost(c) {
   return `<div id="cost" class="stack">${S.m === "free" || !c.cost[S.m] ? costv(c) : c.cost[S.m]}</div><section class="sec"><h2>飛機</h2>${c.fbook ? "" : `<p class="mut">綠色是行程用的班次。</p>`}${fw(c)}<ul class="fl">${c.fly.map((q) => `<li class="${q[3] ? "p" : ""}"><span>${q[0]}程</span><span class="mut">${q[1]}</span><b>${q[2]}</b></li>`).join("")}</ul><p class="sm">${c.fnote}</p></section>${warn(c)}`;
 }
 const warn = (c) =>
-  `<section class="sec"><h2>訂之前要注意</h2><ul class="plain">${c.warn.map((x) => `<li>${x}</li>`).join("")}</ul><details><summary>資料來源</summary><p class="jump">${c.src.map((x) => lk(x[1], x[0])).join("")}</p></details><p class="sm">2026/12/17～19 查的。價格、班次、營業時間會變，訂之前再確認一次。</p></section>`;
+  `<section class="sec pk2"><h2>訂之前要注意</h2><ul class="plain">${c.warn.map((x) => `<li>${x}</li>`).join("")}</ul><details><summary>資料來源</summary><p class="jump">${c.src.map((x) => lk(x[1], x[0])).join("")}</p></details><p class="sm">2026/12/17～19 查的。價格、班次、營業時間會變，訂之前再確認一次。</p></section>`;
 const WS = ["市場", "商圈", "生魚片", "明太子"];
 const tour = (c) =>
   `<section class="sec"><h2>查到的團</h2><ul class="list">${c.tours.map((x) => `<li><h3>${x.a}</h3><p class="pr">${/^\d/.test(x.p) ? "NT$ " : ""}${x.p}</p><p>${WS.map((w) => (x.y.includes(w) ? `<span class="yes">有${w}</span>` : `<span class="mut">沒寫${w}</span>`)).join("　")}</p><dl class="kv"><dt>旅行社</dt><dd>${x.ag}</dd><dt>日期</dt><dd>${x.d}</dd>${x.x7 ? `<dt>7 人約</dt><dd>${x.x7} 起，小費另計約 10,500</dd>` : ""}</dl><p class="mut">${x.m}</p>${lk(x.u, "看這一團")}</li>`).join("")}</ul></section><section class="sec"><h2>報名前問旅行社</h2><ul class="plain"><li>門票有沒有包含？遇到停駛或休館，改去哪裡、退多少？</li><li>每天最早幾點出發？最長一段拉車多久？</li><li>小孩不佔床多少錢？7 個人怎麼分房？</li><li>現在幾人報名，確定出團了嗎？</li><li>長輩走不快時，可以在車上或咖啡店等嗎？</li></ul></section>${warn(c)}`;
@@ -1203,10 +1246,10 @@ function prep(c) {
     an = S.c === "橫濱" || S.c === "大阪神戶",
     ad = (c.D.free.find((x) => x.rows.some((r) => r.at && /麵包超人博物館/.test(r.n))) || { d: 4 }).d;
   return `${c.trip === "go" ? "" : week(S.c)}
- ${wkOf() !== null && an ? `<section class="sec"><h2>什麼時候搶票</h2><p>麵包超人排在第 ${ad} 天（${md(dt(wkOf(), ad - 1))}），票在 <b>${md(dt(wkOf(), ad - 1 - 28))} 日本時間早上 10:00</b> 開賣，也就是台灣早上 9:00。</p></section>` : ""}
- ${ppOf(S.c).k ? `<section class="sec"><h2>${ppOf(S.c).k > 1 ? ppOf(S.c).k + " 個小孩" : "小孩"}要不要買票</h2><dl class="kv"><dt>電車、地鐵</dt><dd>未滿 6 歲都免費，，一個大人可以免費帶兩個。坐對號座時抱著就不用錢，要自己有位子才買兒童票。</dd><dt>飛機</dt><dd>滿 2 歲就要買兒童票、自己坐一個位子。出發那天還沒滿 2 歲，才是嬰兒票。</dd><dt>麵包超人</dt><dd>${c.kid_tickets[0]}</dd><dt>其他</dt><dd>${c.kid_tickets[1]}</dd><dt>計程車</dt><dd>可以不坐安全座椅。${ppN(S.c)} 個人要叫 ${pcars()} 台，有小孩的那台至少兩個大人。</dd><dt>包車</dt><dd>未滿 6 歲要安全座椅。訂車時說小孩幾歲、要幾張。</dd></dl>${lk("https://www.jreast.co.jp/kippu/06.html", "電車票規定")}</section>` : ""}
- ${ppOf(S.c).s ? `<section class="sec"><h2>${ppOf(S.c).s} 位長輩</h2><ul class="plain"><li>${c.senior}。</li><li>每天的步數寫在那天的標題下面，超過 8,000 步那天，中間多坐一次計程車。</li><li>車站找「エレベーター」（電梯），推車和長輩一起走。</li><li>平常吃的藥帶著藥單，生病時給醫生看。</li></ul></section>` : ""}
- <section class="sec"><h2>出發前清單 <span class="mut">${dn}／${all.length}</span></h2>${Object.entries(
+ ${wkOf() !== null && an ? `<section class="sec pk2"><h2>什麼時候搶票</h2><p>麵包超人排在第 ${ad} 天（${md(dt(wkOf(), ad - 1))}），票在 <b>${md(dt(wkOf(), ad - 1 - 28))} 日本時間早上 10:00</b> 開賣，也就是台灣早上 9:00。</p></section>` : ""}
+ ${ppOf(S.c).k ? `<section class="sec pk2"><h2>${ppOf(S.c).k > 1 ? ppOf(S.c).k + " 個小孩" : "小孩"}要不要買票</h2><dl class="kv"><dt>電車、地鐵</dt><dd>未滿 6 歲都免費，，一個大人可以免費帶兩個。坐對號座時抱著就不用錢，要自己有位子才買兒童票。</dd><dt>飛機</dt><dd>滿 2 歲就要買兒童票、自己坐一個位子。出發那天還沒滿 2 歲，才是嬰兒票。</dd><dt>麵包超人</dt><dd>${c.kid_tickets[0]}</dd><dt>其他</dt><dd>${c.kid_tickets[1]}</dd><dt>計程車</dt><dd>可以不坐安全座椅。${ppN(S.c)} 個人要叫 ${pcars()} 台，有小孩的那台至少兩個大人。</dd><dt>包車</dt><dd>未滿 6 歲要安全座椅。訂車時說小孩幾歲、要幾張。</dd></dl>${lk("https://www.jreast.co.jp/kippu/06.html", "電車票規定")}</section>` : ""}
+ ${ppOf(S.c).s ? `<section class="sec pk2"><h2>${ppOf(S.c).s} 位長輩</h2><ul class="plain"><li>${c.senior}。</li><li>每天的步數寫在那天的標題下面，超過 8,000 步那天，中間多坐一次計程車。</li><li>車站找「エレベーター」（電梯），推車和長輩一起走。</li><li>平常吃的藥帶著藥單，生病時給醫生看。</li></ul></section>` : ""}
+ <section class="sec pk2"><h2>出發前清單 <span class="mut">${dn}／${all.length}</span></h2>${Object.entries(
    ckOf(S.c),
  )
    .map(
@@ -1214,8 +1257,8 @@ function prep(c) {
        `<h3>${k}</h3><ul class="chk">${L.map((x) => `<li><label><input type="checkbox" data-t="${x}" ${TK[x] ? "checked" : ""}><span>${x}</span></label></li>`).join("")}</ul>`,
    )
    .join("")}</section>
- <section class="sec"><h2>免稅和出國稅</h2><ul class="plain"><li><b>免稅改了</b>：2026/11/1 起，店裡先付含稅價，回國那天在機場辦退稅，掃護照、海關確認後才退錢。要在<b>托運行李之前</b>辦。東西先不要拆、不要吃，同一張收據少一樣就整張不能退。</li><li><b>出國稅</b>：2026/7/1 起每人 3,000 円，通常含在機票裡。滿 2 歲就要付。</li></ul>${lk("https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00028.html", "退稅說明")}</section>
- <section class="sec"><h2>生病或緊急時</h2><ul class="plain"><li><a href="tel:119">119</a>：救護車、火災。<a href="tel:110">110</a>：警察。</li><li><a href="tel:+815038162787">050-3816-2787</a>：日本觀光局專線，24 小時，可以說中文，幫忙找醫院。</li></ul>${lk("https://www.jnto.go.jp/emergency/chc/mi_guide.html", "找會說中文的醫院")}</section>`;
+ <section class="sec pk2"><h2>免稅和出國稅</h2><ul class="plain"><li><b>免稅改了</b>：2026/11/1 起，店裡先付含稅價，回國那天在機場辦退稅，掃護照、海關確認後才退錢。要在<b>托運行李之前</b>辦。東西先不要拆、不要吃，同一張收據少一樣就整張不能退。</li><li><b>出國稅</b>：2026/7/1 起每人 3,000 円，通常含在機票裡。滿 2 歲就要付。</li></ul>${lk("https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00028.html", "退稅說明")}</section>
+ <section class="sec pk2"><h2>生病或緊急時</h2><ul class="plain"><li><a href="tel:119">119</a>：救護車、火災。<a href="tel:110">110</a>：警察。</li><li><a href="tel:+815038162787">050-3816-2787</a>：日本觀光局專線，24 小時，可以說中文，幫忙找醫院。</li></ul>${lk("https://www.jnto.go.jp/emergency/chc/mi_guide.html", "找會說中文的醫院")}</section>`;
 }
 function prepv(c) {
   return `<header class="intro"><h1>花費和準備</h1></header>${cost(c).replace(/<section class="sec"><h2>飛機<\/h2>[\s\S]*$/, "")}${prep(c)}${warn(c)}`;
@@ -1231,12 +1274,12 @@ function bag() {
     const [a, t, n] = k.split("|");
     ((by[a] = by[a] || {})[t] = by[a][t] || []).push([k, n]);
   });
-  return `<h1>我的清單</h1>${
+  return `<header class="intro"><h1>我的收藏</h1><p class="mut">${K.length ? "去過或買到就打勾。清單只存在這台裝置上。" : "還沒有收藏。在行程裡看到喜歡的店，按「收藏」就會出現在這裡。"}</p></header>${
     K.length
-      ? `<p class="mut">去過或買到就打勾。清單只存在這台裝置上。</p>${Object.entries(by)
+      ? `${Object.entries(by)
           .map(
             ([a, t]) =>
-              `<section class="sec"><h2>${a}</h2>${Object.entries(t)
+              `<section class="sec pk2"><h2>${a}</h2>${Object.entries(t)
                 .map(
                   ([q, L]) =>
                     `<h3>${{ 吃: "想吃", 買: "想買", 逛: "想逛", 住: "想住" }[q] || q}</h3><ul class="chk">${L.map(([k, n]) => `<li><label><input type="checkbox" data-x="${k.replace(/"/g, "&quot;")}" ${SV[k].done ? "checked" : ""}><span>${n}${SV[k].e ? `<small>${SV[k].e}</small>` : ""}</span></label><button type="button" class="del" data-s="${k.replace(/"/g, "&quot;")}">拿掉</button></li>`).join("")}</ul>`,
@@ -1244,7 +1287,7 @@ function bag() {
                 .join("")}</section>`,
           )
           .join("")}<button type="button" class="btn" data-copy="1">${MSG || "複製清單傳給家人"}</button>`
-      : `<p>還沒有收藏。在行程裡看到喜歡的店，按「收藏」就會出現在這裡。</p>`
+      : ""
   }`;
 }
 const row = (x) => `<tr><th scope="row"><button type="button" data-c="${x[0]}">${x[0]}<small>看行程 ›</small></button></th><td class="pp">${perK(x[0])} 元</td><td><b>最遠</b><span>${x[1]}</span><b>麵包超人</b><span>${x[2]}</span></td></tr>`;
@@ -1483,7 +1526,7 @@ const exText = (c) => {
     .join("\n") + `\n共 ${nf(exT(S.c))} 元，每人 ${nf(exT(S.c) / ppN(S.c))} 元\n` + settle(S.c).out.map(([a, b, v]) => `${a} 給 ${b} ${nf(v)} 元`).join("\n");
 };
 const cmpv = () =>
-  `<header class="hero"><p><button type="button" class="lk2" data-c="首頁">回到我的旅程</button></p><h1>五個地方比較</h1><p>照每趟設的人數算（預設 2 位長輩、3 位大人、2 個小孩），2027/4/14（三）～4/18（日）出發。要逛市場、吃小吃和生魚片、買明太子；小孩要麵包超人、瑪利歐、扭蛋和生日城。</p></header><section class="sec"><div class="tw"><table class="cmp five"><thead><tr><th scope="col">地方</th><th scope="col">每人約</th><th scope="col">遠不遠</th></tr></thead><tbody>${CMP.map(row).join("")}</tbody></table></div><p class="sm">每人是新台幣估計價，含機票、四晚住宿、吃飯和交通，不含購物，照每趟「總覽」設的人數算。房價是 12/22 查的 4/14～4/18 價。包車一天另加 1,500～2,300 元（每人）。</p></section>${week("福岡").replace("哪一週出發", "哪一週出發（以福岡來看）")}<section class="sec"><h2>自由行或跟團</h2><ul class="plain"><li><b>自由行</b>：每天 9 點出門、7 點前回飯店，四晚住同一間。要有人負責訂房和帶路。</li><li><b>跟團</b>：有領隊，不用自己安排。出門早、景點多，常常換飯店，多半滿 16 人才出團。其他城市的「行程」最上面可以切到跟團；這次橫濱是自由行。</li></ul></section>`;
+  `<header class="hero"><p><button type="button" class="lk2" data-c="首頁">回到我的旅程</button></p><h1>五個地方比較</h1><p>照每趟設的人數算（預設 2 位長輩、3 位大人、2 個小孩），2027/4/14（三）～4/18（日）出發。要逛市場、吃小吃和生魚片、買明太子；小孩要麵包超人、瑪利歐、扭蛋和生日城。</p></header><section class="sec"><div class="tw"><table class="cmp five"><thead><tr><th scope="col">地方</th><th scope="col">每人約</th><th scope="col">遠不遠</th></tr></thead><tbody>${CMP.map(row).join("")}</tbody></table></div><p class="sm">每人是新台幣估計價，含機票、四晚住宿、吃飯和交通，不含購物，照每趟「總覽」設的人數算。房價是 12/22 查的 4/14～4/18 價。包車一天另加 1,500～2,300 元（每人）。</p></section>${week("福岡").replace("哪一週出發", "哪一週出發（以福岡來看）")}<section class="sec pk2"><h2>自由行或跟團</h2><ul class="plain"><li><b>自由行</b>：每天 9 點出門、7 點前回飯店，四晚住同一間。要有人負責訂房和帶路。</li><li><b>跟團</b>：有領隊，不用自己安排。出門早、景點多，常常換飯店，多半滿 16 人才出團。其他城市的「行程」最上面可以切到跟團；這次橫濱是自由行。</li></ul></section>`;
 const CITY0 = {};
 let gl = null,
   MS = mem.g("map", "off"),
@@ -2228,7 +2271,7 @@ function bars() {
     c = DATA[S.c],
     t = $("#tabs"),
     tb = c ? ["總覽", "行程", "地圖", "吃買", "記帳", "準備"] : [];
-  $("#city").innerHTML = `${c ? `<button type="button" class="bk" data-c="首頁" aria-label="回到我的旅程">${svg('<path d="M15 5l-7 7 7 7"/>')}</button>` : ""}${S.c === "首頁" ? `<span class="brand"></span>` : `<button type="button" class="brand" ${c ? 'data-p="總覽"' : 'data-c="首頁"'}><b>${c ? S.c + "五日遊" : "我的旅程"}</b><small>${c ? stL(S.c) + (wkC(S.c) === null ? "，日期還沒定" : `，${md(dt(wkC(S.c), 0))}～${md(dt(wkC(S.c), 4))}`) : "日本旅程本"}</small></button>`}${c ? `<a class="sv" href="#清單">收藏${n ? `<b>${n}</b>` : ""}</a>` : ""}<button type="button" class="aa" data-big="1" aria-pressed="${!!mem.g("big", 0)}" aria-label="字放大">大字</button>`;
+  $("#city").innerHTML = `${c ? `<button type="button" class="bk" data-c="首頁" aria-label="回到我的旅程">${svg('<path d="M15 5l-7 7 7 7"/>')}</button>` : ""}${S.c === "首頁" ? `<span class="brand"></span>` : `<button type="button" class="brand" ${c ? 'data-p="總覽"' : 'data-c="首頁"'}><b>${c ? S.c + "五日遊" : "我的旅程"}</b>${c ? `<small>${stL(S.c) + (wkC(S.c) === null ? "，日期還沒定" : `，${md(dt(wkC(S.c), 0))}～${md(dt(wkC(S.c), 4))}`)}</small>` : ""}</button>`}${c ? `<a class="sv" href="#清單">收藏${n ? `<b>${n}</b>` : ""}</a>` : ""}<button type="button" class="aa" data-big="1" aria-pressed="${!!mem.g("big", 0)}" aria-label="字放大">大字</button>`;
   t.hidden = false;
   t.style.setProperty("--n", c ? tb.length : 3);
   t.innerHTML = c
@@ -2272,6 +2315,8 @@ async function show() {
             : S.p === "小書"
               ? bookv(c)
             : `<div class="narrow">${{ 吃買: shopv, 住: stayv, 準備: prepv }[S.p](c)}</div>`;
+  const it = $("#app .intro");
+  if (it) it.insertAdjacentHTML("afterbegin", iata(S.c));
   if (!$("#mw")) return;
   CUR = S.d;
   $("#mw").append(ME);
